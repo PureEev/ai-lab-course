@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+
+/AILAB-833225990-071226-1140-25.pdf
+/AILAB-849550163-071226-1140-23.pdf

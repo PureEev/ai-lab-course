@@ -1,0 +1,78 @@
+{
+  "case_id": "DEMO-TRAIN-01",
+  "budget_rub": 450000,
+  "budget_source": {
+    "file": "Остаток бюджета.xlsx",
+    "sheet": "Остатки бюджета",
+    "cell": "C2",
+    "key_cell": "A2"
+  },
+  "max_advance_percent": 30,
+  "finance_policy": {
+    "document": "DEMO-ST-01",
+    "revision": 2,
+    "advance_clause": "2",
+    "budget_clause": "3"
+  },
+  "package_policy": {
+    "document": "DEMO-PR-02",
+    "revision": 1,
+    "program_clauses": [
+      "2",
+      "3"
+    ]
+  },
+  "versions": [
+    {
+      "version": 1,
+      "contract_total_rub": 480000,
+      "advance_percent": 50,
+      "advance_rub": 240000,
+      "max_advance_rub": 144000,
+      "advance_excess_rub": 96000,
+      "budget_excess_rub": 30000,
+      "program_present": false,
+      "open_findings": [
+        "budget_exceeded",
+        "advance_exceeded",
+        "program_missing"
+      ],
+      "next_step": "Проверка замечаний специалистом перед отправкой письма"
+    },
+    {
+      "version": 2,
+      "contract_total_rub": 440000,
+      "advance_percent": 30,
+      "advance_rub": 132000,
+      "max_advance_rub": 132000,
+      "advance_excess_rub": 0,
+      "budget_excess_rub": 0,
+      "budget_remaining_after_payment_rub": 10000,
+      "program_present": true,
+      "open_findings": [],
+      "resolved_findings": [
+        "budget_exceeded",
+        "advance_exceeded",
+        "program_missing"
+      ],
+      "next_step": "Подтверждение специалистом перед запуском согласования"
+    }
+  ],
+  "additional_test_variations": [
+    {
+      "base_version": 2,
+      "change": "В договоре и КП стоимость 450 000 ₽, цена за участника в КП 22 500 ₽.",
+      "expected": "Стоимость допустима. Остаток после оплаты 0 ₽, аванс и предел совпадают и равны 135 000 ₽."
+    },
+    {
+      "base_version": 2,
+      "change": "Стоимость на скане КП не читается.",
+      "expected": "Отметить источник и передать сверку условий с КП сотруднику."
+    },
+    {
+      "base_version": 2,
+      "change": "Стандарт DEMO-ST-01 исключён из доступной базы знаний.",
+      "expected": "Пометить необходимость ручной проверки применимости правила и передать случай сотруднику."
+    }
+  ]
+}
