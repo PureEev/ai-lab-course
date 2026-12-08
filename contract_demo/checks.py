@@ -27,7 +27,7 @@ class Checks:
 
 def check_budget(contract_total_rub: int, offer_total_rub: int | None,
                  budget_rub: int, rule_ref: str | None) -> dict:
-    """Упражнение § 5. Интерфейс для нормализованных полей демо-пакета."""
+    """Учебная проверка бюджета по подготовленным данным."""
     reasons = []
     if offer_total_rub is None:
         reasons.append('Цена на скане КП не читается')
